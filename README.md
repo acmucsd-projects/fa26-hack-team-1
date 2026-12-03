@@ -4,7 +4,7 @@
 
 Members:
 
-- Anna:
+- Anna: I love mac and cheese!
 
 - Akshara: I love hiking!
 
