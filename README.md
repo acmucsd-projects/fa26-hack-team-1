@@ -8,7 +8,7 @@ Members:
 
 - Akshara: I love hiking!
 
-- Dominic:
+- Dominic: My favorite sport to play is soccer.
 - James: My favorite dog breed are huskys.
 - Nick:
 - Phillip: My favorite food to eat is sushi.
