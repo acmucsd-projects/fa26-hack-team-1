@@ -1,0 +1,38 @@
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Photo: fill the circle */
+.photo {
+  object-fit: cover;
+}
+
+/* Initials fallback */
+.initials {
+  background-color: var(--color-avatar-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1;
+  user-select: none;
+}
+
+/* sm = navbar, md = buddy/connection cards (default),
+   lg = edit profile, xl = profile page */
+.sm { width: 32px;  height: 32px;  font-size: 13px; }
+.md { width: 48px;  height: 48px;  font-size: 18px; }
+.lg { width: 96px;  height: 96px;  font-size: 36px; }
+.xl { width: 128px; height: 128px; font-size: 48px; }
+
+/* Heading font for initials at lg and xl only */
+.initials.lg,
+.initials.xl {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
