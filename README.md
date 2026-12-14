@@ -10,7 +10,7 @@ Members:
 
 - Dominic: My favorite sport to play is soccer.
 - James: My favorite dog breed are huskys.
-- Nick:
+- Nick: I love to play rocket league!
 - Phillip: My favorite food to eat is sushi.
 
 Thanks for reading!
