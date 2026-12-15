@@ -23,6 +23,14 @@
   user-select: none;
 }
 
+/* Blank avatar: shown when there is no photo and no name */
+.blankIcon {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  opacity: 0.55;
+}
+
 /* sm = navbar, md = buddy/connection cards (default),
    lg = edit profile, xl = profile page */
 .sm { width: 32px;  height: 32px;  font-size: 13px; }

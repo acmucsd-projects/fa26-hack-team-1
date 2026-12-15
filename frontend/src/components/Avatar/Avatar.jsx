@@ -11,13 +11,16 @@ function Avatar({ name = '', src, size = 'md' }) {
   const safeSize = SIZES.includes(size) ? size : 'md'
   const showPhoto = Boolean(src) && src !== failedSrc
   const className = `${styles.avatar} ${styles[safeSize]}`
+  const initials = getInitials(name)
+  // No initials means no usable name (missing, null or only spaces).
+  const label = initials ? name : 'User'
 
   if (showPhoto) {
     return (
       <img
         className={`${className} ${styles.photo}`}
         src={src}
-        alt={name}
+        alt={label}
         onError={() => setFailedSrc(src)}
       />
     )
@@ -27,9 +30,14 @@ function Avatar({ name = '', src, size = 'md' }) {
     <span
       className={`${className} ${styles.initials}`}
       role="img"
-      aria-label={name}
+      aria-label={label}
     >
-      {getInitials(name)}
+      {initials || (
+        <svg className={styles.blankIcon} viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="9" r="4.5" />
+          <path d="M3 24c0-5 4-8.5 9-8.5s9 3.5 9 8.5z" />
+        </svg>
+      )}
     </span>
   )
 }
