@@ -1,0 +1,17 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1;
+  color: inherit; /* works on light and dark backgrounds */
+}
+
+.mark {
+  width: 1.19em;
+  height: 0.88em;
+}
+
+.sm { font-size: 20px; }
+.md { font-size: 28px; }
