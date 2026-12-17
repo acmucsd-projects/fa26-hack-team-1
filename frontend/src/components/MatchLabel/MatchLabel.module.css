@@ -1,0 +1,37 @@
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.star {
+  width: 0.75rem;
+  height: 0.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.great {
+  color: var(--color-match-green-label-text);
+  background: var(--color-match-green-label-bg);
+  border-color: var(--color-match-green-label-border);
+}
+.good {
+  color: var(--color-match-yellow-label-text);
+  background: var(--color-match-yellow-label-bg);
+  border-color: var(--color-match-yellow-label-border);
+}
+.okay {
+  color: var(--color-match-red-label-text);
+  background: var(--color-match-red-label-bg);
+  border-color: var(--color-match-red-label-border);
+}
