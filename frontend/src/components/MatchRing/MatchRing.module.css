@@ -1,0 +1,51 @@
+.ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.sm { width: 40px; height: 40px; }
+.md { width: 64px; height: 64px; }
+
+.svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.track,
+.progress {
+  fill: none;
+  stroke-width: 8;
+}
+.track { stroke: var(--color-border); }
+.progress { stroke-linecap: round; }
+
+.great .progress { stroke: var(--color-match-green); }
+.good .progress { stroke: var(--color-match-yellow); }
+.okay .progress { stroke: var(--color-match-red); }
+
+.value {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  white-space: nowrap;
+}
+.number {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+.sm .number { font-size: 0.625rem; }
+.md .number { font-size: 1rem; }
+.percentSign { font-size: 0.6em; }
+.caption {
+  margin-top: 2px;
+  font-family: var(--font-body);
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+}
