@@ -5,8 +5,10 @@ const userSchema = new mongoose.Schema({
         username: {
             type: String, 
             required: [true, "Please enter a username"],
-            unqiue: true,
+            unique: true,
             trim: true,
+            minlength: [3, "Username must be at least 3 characters long"],
+            maxlength: [20, "Username cannot exceed 20 characters"],
         },
 
         email: {
