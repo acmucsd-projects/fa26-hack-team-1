@@ -11,13 +11,23 @@ const good = {
     firstName: 'Nicholas',
     lastName: 'Jester',
     preferredName: 'Nick',
+    college: 'UCSD',
+    bio: 'I\'m Nick, I love to play soccer, act, and play rocket league',
+
+    contactInfo: {
+      instagram: 'nickjesterr',
+      discord: 'wormcatcha',
+      email: 'nicksoccerlewy@gmail.com'
+    },
+    pronouns: 'he/him',
+
     year: 'Junior',
     major: 'Computer Science',
     studyPreferences: {
         groupSize: '1-2',
         mode: 'Both',
         environment: ['Quiet', 'Ambient'],
-        timesOfDay: ['Morning', 'Mid-Day', 'Afternoon', 'Night']
+        timesOfDay: ['Morning', 'Afternoon', 'Evening']
     }
 
 }
@@ -100,4 +110,102 @@ test('one bad item in environment is invalid', async () => {
 
 test('wrong capitalization in year is invalid', async () => {
   await assert.rejects(new Profile({ ...good, year: 'junior' }).validate())
+})
+
+//added tests
+
+
+// required fields
+for (const field of ['lastName', 'college', 'year', 'major']) {
+  test(`missing ${field} is invalid`, async () => {
+    const { [field]: _, ...rest } = good
+    await assert.rejects(new Profile(rest).validate())
+  })
+}
+
+test('missing email is invalid', async () => {
+  await assert.rejects(new Profile({ ...good, contactInfo: {} }).validate())
+})
+
+test('missing studyPreferences is invalid', async () => {
+  const { studyPreferences, ...rest } = good
+  await assert.rejects(new Profile(rest).validate())
+})
+
+// optional fields
+test('profile with no optional fields is valid', async () => {
+  const { preferredName, ...rest } = good
+  await new Profile(rest).validate()
+})
+
+test('instagram and discord are accepted', async () => {
+  const contactInfo = { ...good.contactInfo, instagram: 'nick.j', discord: 'nickj' }
+  await new Profile({ ...good, contactInfo }).validate()
+})
+
+test('valid pronouns are accepted', async () => {
+  await new Profile({ ...good, pronouns: 'they/them' }).validate()
+})
+
+// trimming
+test('names are trimmed', async () => {
+  const profile = new Profile({ ...good, firstName: '  Nick  ' })
+  await profile.validate()
+  assert.strictEqual(profile.firstName, 'Nick')
+})
+
+// length limits
+test('bio of exactly 250 chars is valid', async () => {
+  await new Profile({ ...good, bio: 'a'.repeat(250) }).validate()
+})
+
+test('bio over 250 chars is invalid', async () => {
+  await assert.rejects(new Profile({ ...good, bio: 'a'.repeat(251) }).validate())
+})
+
+test('major under 3 chars is invalid', async () => {
+  await assert.rejects(new Profile({ ...good, major: 'CS' }).validate())
+})
+
+test('college of 1 char is invalid', async () => {
+  await assert.rejects(new Profile({ ...good, college: 'U' }).validate())
+})
+
+test('discord of 1 char is invalid', async () => {
+  const contactInfo = { ...good.contactInfo, discord: 'a' }
+  await assert.rejects(new Profile({ ...good, contactInfo }).validate())
+})
+
+test('instagram over 30 chars is invalid', async () => {
+  const contactInfo = { ...good.contactInfo, instagram: 'a'.repeat(31) }
+  await assert.rejects(new Profile({ ...good, contactInfo }).validate())
+})
+
+test('preferredName over 70 chars is invalid', async () => {
+  await assert.rejects(new Profile({ ...good, preferredName: 'a'.repeat(71) }).validate())
+})
+
+// enums
+test("Master's is a valid year", async () => {
+  await new Profile({ ...good, year: "Master's" }).validate()
+})
+
+test('pronouns not in the list are invalid', async () => {
+  await assert.rejects(new Profile({ ...good, pronouns: 'xe/xem' }).validate())
+})
+
+test('old groupSize 2-4 is now invalid', async () => {
+  const studyPreferences = { ...good.studyPreferences, groupSize: '2-4' }
+  await assert.rejects(new Profile({ ...good, studyPreferences }).validate())
+})
+
+test('missing environment is invalid', async () => {
+  const { environment, ...prefs } = good.studyPreferences
+  await assert.rejects(new Profile({ ...good, studyPreferences: prefs }).validate())
+})
+
+test('all timesOfDay selected is valid', async () => {
+  const timesOfDay = ['Morning', 'Afternoon', 'Evening']
+  const studyPreferences = { ...good.studyPreferences, timesOfDay }
+  await new Profile({ ...good, studyPreferences }).validate()
 })
