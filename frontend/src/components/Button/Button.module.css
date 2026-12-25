@@ -1,0 +1,78 @@
+.button{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    cursor: pointer;
+}
+
+.gold{
+    background-color: var(--color-gold);
+    color: var(--color-text);
+}
+
+.primary{
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.outline{
+    background-color: transparent;
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.neutral{
+    background-color: transparent;
+    color: var(--color-text);
+    border-color: var(--color-border);
+}
+
+.danger{
+    background-color: var(--color-match-red);
+    color: white;
+}
+
+.dangerSoft{
+    background-color: var(--color-match-red-label-bg);
+    color: var(--color-match-red-label-text);
+    border-color: var(--color-match-red-label-border);
+}
+
+.successSoft{
+    background-color: var(--color-match-green-label-bg);
+    color: var(--color-match-green-label-text);
+    border-color: var(--color-match-green-label-border);
+}
+
+.link{
+    background-color: transparent;
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+.sm{
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.md{
+    padding: 12px 24px;
+    font-size: 16px;
+}
+
+.fullWidth{
+    width: 100%;
+}
+
+.button:disabled{
+    background-color: var(--color-border);
+    color: var(--color-text);
+    border-color: var(--color-border);
+    cursor: not-allowed;
+    text-decoration: none;
+}
