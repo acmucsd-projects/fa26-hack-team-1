@@ -8,6 +8,15 @@
     border: 1px solid transparent;
     border-radius: var(--radius-control);
     cursor: pointer;
+    transition: filter 0.15s ease;
+}
+
+.button:not(:disabled):hover{
+    filter: brightness(0.9);
+}
+
+.button:not(:disabled):hover{
+    filter: brightness(0.8);
 }
 
 .gold{
