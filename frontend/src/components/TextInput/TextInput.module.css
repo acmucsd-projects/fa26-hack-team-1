@@ -1,0 +1,53 @@
+.control {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.625rem 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--color-text);
+  background-color: #ffffff;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-control);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.control::placeholder {
+  color: color-mix(in srgb, var(--color-text) 45%, transparent);
+}
+
+/* Focus state */
+.control:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 20%, transparent);
+}
+
+/* Invalid state */
+.invalid {
+  border-color: var(--color-match-red);
+}
+
+.invalid:focus {
+  border-color: var(--color-match-red);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-match-red) 20%, transparent);
+}
+
+/* Disabled state */
+.control:disabled {
+  background-color: var(--color-background);
+  color: color-mix(in srgb, var(--color-text) 45%, transparent);
+  border-color: var(--color-border);
+  cursor: not-allowed;
+}
+
+/* Textarea specific */
+.textarea {
+  resize: vertical;
+  min-height: 5rem;
+}
+
+/* Select specific */
+.select {
+  cursor: pointer;
+}
