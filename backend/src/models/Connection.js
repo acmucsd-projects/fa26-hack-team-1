@@ -28,5 +28,5 @@ const connectionSchema = new mongoose.Schema(
     timestamps: true,
   }
 );
-
+connectionSchema.index({ sender: 1, recipient: 1 }, { unique: true });
 module.exports = mongoose.model('Connection', connectionSchema);
